@@ -1,0 +1,332 @@
+import type { Channel, Stream } from '@/types'
+
+export const VIDEO_CHANNELS: Channel[] = [
+  {
+    $id: 'video-channel-rockstar-games',
+    ownerId: 'video-owner-rockstar-games',
+    username: 'Rockstar Games',
+    title: 'Official game videos',
+    description: 'Official videos from Rockstar Games on YouTube.',
+    categoryId: null,
+    thumbnailId: null,
+    isLive: false,
+    isLocalSample: true,
+    createdAt: '',
+    updatedAt: '',
+  },
+  {
+    $id: 'video-channel-lyuna-ff',
+    ownerId: 'video-owner-lyuna-ff',
+    username: 'LYUNA FF',
+    title: 'Free Fire gameplay',
+    description: 'Free Fire videos from LYUNA FF on YouTube.',
+    categoryId: null,
+    thumbnailId: null,
+    isLive: false,
+    isLocalSample: true,
+    createdAt: '',
+    updatedAt: '',
+  },
+  {
+    $id: 'video-channel-sno-ff',
+    ownerId: 'video-owner-sno-ff',
+    username: 'SNO FF and SNO GAMER',
+    title: 'Free Fire gameplay',
+    description: 'Free Fire videos from SNO FF and SNO GAMER on YouTube.',
+    categoryId: null,
+    thumbnailId: null,
+    isLive: false,
+    isLocalSample: true,
+    createdAt: '',
+    updatedAt: '',
+  },
+  {
+    $id: 'video-channel-pubg-mobile',
+    ownerId: 'video-owner-pubg-mobile',
+    username: 'PUBG MOBILE',
+    title: 'Official PUBG MOBILE videos',
+    description: 'Official videos from PUBG MOBILE on YouTube.',
+    categoryId: null,
+    thumbnailId: null,
+    isLive: false,
+    isLocalSample: true,
+    createdAt: '',
+    updatedAt: '',
+  },
+  {
+    $id: 'video-channel-dayless-pubg',
+    ownerId: 'video-owner-dayless-pubg',
+    username: 'Dayless PUBG',
+    title: 'PUBG Mobile gameplay',
+    description: 'PUBG Mobile videos from Dayless PUBG on YouTube.',
+    categoryId: null,
+    thumbnailId: null,
+    isLive: false,
+    isLocalSample: true,
+    createdAt: '',
+    updatedAt: '',
+  },
+  {
+    $id: 'video-channel-tseries',
+    ownerId: 'video-owner-tseries',
+    username: 'T-Series',
+    title: 'Official Hindi music videos',
+    description: 'Official Hindi music videos from T-Series on YouTube.',
+    categoryId: null,
+    thumbnailId: null,
+    isLive: false,
+    isLocalSample: true,
+    createdAt: '',
+    updatedAt: '',
+  },
+  {
+    $id: 'video-channel-sony-music-india',
+    ownerId: 'video-owner-sony-music-india',
+    username: 'Sony Music India',
+    title: 'Official Hindi music videos',
+    description: 'Official Hindi music videos from Sony Music India on YouTube.',
+    categoryId: null,
+    thumbnailId: null,
+    isLive: false,
+    isLocalSample: true,
+    createdAt: '',
+    updatedAt: '',
+  },
+  {
+    $id: 'video-channel-jasleen-royal',
+    ownerId: 'video-owner-jasleen-royal',
+    username: 'Jasleen Royal',
+    title: 'Official music videos',
+    description: 'Official music videos from Jasleen Royal on YouTube.',
+    categoryId: null,
+    thumbnailId: null,
+    isLive: false,
+    isLocalSample: true,
+    createdAt: '',
+    updatedAt: '',
+  },
+  {
+    $id: 'video-channel-coke-studio',
+    ownerId: 'video-owner-coke-studio',
+    username: 'Coke Studio',
+    title: 'Live music and performances',
+    description: 'Music performances from Coke Studio on YouTube.',
+    categoryId: null,
+    thumbnailId: null,
+    isLive: false,
+    isLocalSample: true,
+    createdAt: '',
+    updatedAt: '',
+  },
+  {
+    $id: 'video-channel-travels-on-toast',
+    ownerId: 'video-owner-travels-on-toast',
+    username: 'Travels on Toast',
+    title: 'India travel videos',
+    description: 'Travel videos from Travels on Toast on YouTube.',
+    categoryId: null,
+    thumbnailId: null,
+    isLive: false,
+    isLocalSample: true,
+    createdAt: '',
+    updatedAt: '',
+  },
+  {
+    $id: 'video-channel-joony-art',
+    ownerId: 'video-owner-joony-art',
+    username: 'Joony art',
+    title: 'Art tutorials',
+    description: 'Painting tutorials from Joony art on YouTube.',
+    categoryId: null,
+    thumbnailId: null,
+    isLive: false,
+    isLocalSample: true,
+    createdAt: '',
+    updatedAt: '',
+  },
+  {
+    $id: 'video-channel-vionec',
+    ownerId: 'video-owner-vionec',
+    username: 'Vionec',
+    title: 'Creator conversations',
+    description: 'Creator conversations from Vionec on YouTube.',
+    categoryId: null,
+    thumbnailId: null,
+    isLive: false,
+    isLocalSample: true,
+    createdAt: '',
+    updatedAt: '',
+  },
+  {
+    $id: 'video-channel-zee-music',
+    ownerId: 'video-owner-zee-music',
+    username: 'Zee Music Company',
+    title: 'Official Hindi music videos',
+    description: 'Official Hindi music videos from Zee Music Company on YouTube.',
+    categoryId: null,
+    thumbnailId: null,
+    isLive: false,
+    isLocalSample: true,
+    createdAt: '',
+    updatedAt: '',
+  },
+]
+
+function recordedVideo(
+  id: string,
+  channel: Channel,
+  title: string,
+  category: string,
+  youtubeVideoId: string,
+  description: string
+): Stream {
+  return {
+    $id: id,
+    channelId: channel.$id,
+    ownerId: channel.ownerId,
+    title,
+    category,
+    description,
+    thumbnailId: null,
+    thumbnailUrl: `https://i.ytimg.com/vi/${youtubeVideoId}/hqdefault.jpg`,
+    youtubeVideoId,
+    status: 'offline',
+    livekitRoomName: '',
+    startedAt: null,
+    endedAt: null,
+    channel,
+    isRecorded: true,
+    isLocalSample: true,
+  }
+}
+
+export const RECORDED_VIDEOS: Stream[] = [
+  recordedVideo(
+    'video-gta-vi-trailer',
+    VIDEO_CHANNELS[0],
+    'Grand Theft Auto VI Trailer 1',
+    'GTA 6',
+    'QdBZY2fkU-0',
+    'Official Grand Theft Auto VI Trailer 1 from Rockstar Games on YouTube.'
+  ),
+  recordedVideo(
+    'video-gta-vi-trailer-2',
+    VIDEO_CHANNELS[0],
+    'Grand Theft Auto VI Trailer 2',
+    'GTA 6',
+    'VQRLujxTm3c',
+    'Official Grand Theft Auto VI Trailer 2 from Rockstar Games on YouTube.'
+  ),
+  recordedVideo(
+    'video-gta-v-trailer',
+    VIDEO_CHANNELS[0],
+    'Grand Theft Auto V Trailer',
+    'Gaming',
+    'QkkoHAzjnUs',
+    'Official Grand Theft Auto V Trailer from Rockstar Games on YouTube.'
+  ),
+  recordedVideo(
+    'video-free-fire-solo-squad',
+    VIDEO_CHANNELS[1],
+    'Solo vs Squad Full Gameplay · 31 Kills',
+    'Free Fire',
+    'DFXil5fhBNc',
+    'Recorded Free Fire gameplay by LYUNA FF on YouTube.'
+  ),
+  recordedVideo(
+    'video-free-fire-groza',
+    VIDEO_CHANNELS[2],
+    '53 Kills · GROZA and MAG-7 Solo vs Squad',
+    'Free Fire',
+    'LlDa1EAemhg',
+    'Recorded Free Fire gameplay by SNO FF and SNO GAMER on YouTube.'
+  ),
+  recordedVideo(
+    'video-pubg-mobile-updates',
+    VIDEO_CHANNELS[3],
+    'PUBG MOBILE · V4.7 Classic Updates',
+    'PUBG Mobile',
+    'cTawZ0KdXeM',
+    'PUBG MOBILE V4.7 Classic Updates video from the official PUBG MOBILE YouTube channel.'
+  ),
+  recordedVideo(
+    'video-pubg-mobile-highlights',
+    VIDEO_CHANNELS[4],
+    '43 Solo Kills · Winter Match Highlights',
+    'PUBG Mobile',
+    '3SeTOatNa_Y',
+    'Recorded PUBG Mobile gameplay by Dayless PUBG on YouTube.'
+  ),
+  recordedVideo(
+    'video-pubg-mobile-launch-trailer',
+    VIDEO_CHANNELS[3],
+    'PUBG MOBILE Global Launch Trailer',
+    'PUBG Mobile',
+    'uCd6tbUAy6o',
+    'Official PUBG MOBILE global launch trailer from PUBG MOBILE on YouTube.'
+  ),
+  recordedVideo(
+    'video-hindi-kesariya',
+    VIDEO_CHANNELS[6],
+    'Kesariya · Brahmastra',
+    'Hindi Music',
+    'P7yRYiBiV3g',
+    'Kesariya song from Brahmastra, performed by Arijit Singh, on Sony Music India.'
+  ),
+  recordedVideo(
+    'video-hindi-heeriye',
+    VIDEO_CHANNELS[12],
+    'Kala Chashma · Baar Baar Dekho',
+    'Hindi Music',
+    'k4yXQkG2s1E',
+    'Kala Chashma from Baar Baar Dekho, released by Zee Music Company.'
+  ),
+  recordedVideo(
+    'video-hindi-kaun-tujhe',
+    VIDEO_CHANNELS[12],
+    'Shaam Shaandaar · Shaandaar',
+    'Hindi Music',
+    'D21Di3NXcYM',
+    'Shaam Shaandaar from Shaandaar, released by Zee Music Company.'
+  ),
+  recordedVideo(
+    'video-hindi-tu-mil-jaaye',
+    VIDEO_CHANNELS[12],
+    'Aal Izz Well · 3 Idiots',
+    'Hindi Music',
+    '_jdSBpH644Y',
+    'Aal Izz Well from 3 Idiots, released by Zee Music Company.'
+  ),
+  recordedVideo(
+    'video-india-travel',
+    VIDEO_CHANNELS[9],
+    'The Side of India They Don’t Show You Back Home',
+    'IRL',
+    'uSRq8fGTjhg',
+    'India travel video from Travels on Toast on YouTube.'
+  ),
+  recordedVideo(
+    'video-cozy-cabin-painting',
+    VIDEO_CHANNELS[10],
+    'How to Paint a Cozy Winter Cabin at Sunset',
+    'Creative',
+    'PwlLGcRXm7g',
+    'Acrylic painting tutorial from Joony art on YouTube.'
+  ),
+  recordedVideo(
+    'video-indian-creator-podcast',
+    VIDEO_CHANNELS[11],
+    'Reason Why Raj Shamani Is India No. 1 Podcaster?',
+    'Just Chatting',
+    'ospNTVN0m6s',
+    'Short creator conversation clip from Vionec on YouTube.'
+  ),
+]
+
+export function getRecordedVideo(streamId: string): Stream | null {
+  return RECORDED_VIDEOS.find((video) => video.$id === streamId) || null
+}
+
+export function getVideoChannel(channelId: string): Channel | null {
+  return VIDEO_CHANNELS.find((channel) => channel.$id === channelId) || null
+}
