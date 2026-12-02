@@ -15,7 +15,7 @@
    npm.cmd run dev
    ```
 
-4. Open [http://localhost:5173](http://localhost:5173).
+.
 
 The app can start without backend credentials. To use Appwrite features, copy
 `.env.example` to `.env` and set the Appwrite endpoint, project, database, and
