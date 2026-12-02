@@ -1,9 +1,49 @@
 # StreamSphere
 
-## Run locally
+A local-first streaming and video discovery experience for recorded YouTube content, built with React, Vite, and TypeScript.
 
-1. Install [Node.js](https://nodejs.org/) (version 18 or newer).
-2. From this folder, install dependencies:
+## Features
+
+- Browse recorded YouTube videos across gaming, music, travel, podcasts, and art
+- Watch videos directly inside the StreamSphere player
+- Play local MP4 or WebM files from your device
+- Play local media without uploading files to a server
+- Search and filter content by category
+- Appwrite authentication and database support
+- LiveKit integration for supported streaming workflows
+
+> Recorded videos are not presented as live broadcasts or with simulated viewer counts.
+
+## Screenshot
+
+<!-- Add your application screenshot here -->
+![StreamSphere screenshot](./screenshots/streamsphere-home.png)
+
+> Place the screenshot in a `screenshots` folder and update the image path if needed.
+
+## Technology Stack
+
+- React
+- Vite
+- TypeScript
+- Appwrite
+- LiveKit
+
+## Prerequisites
+
+- Node.js 18 or newer
+- npm
+
+## Run Locally
+
+1. Clone the repository:
+
+   ```sh
+   git clone https://github.com/shaikabdulkalam959-art/StreamSphere.git
+   cd StreamSphere
+   ```
+
+2. Install dependencies:
 
    ```sh
    npm.cmd install
@@ -15,32 +55,97 @@
    npm.cmd run dev
    ```
 
-.
+4. Open `http://localhost:5173` in your browser.
 
-The app can start without backend credentials. To use Appwrite features, copy
-`.env.example` to `.env` and set the Appwrite endpoint, project, database, and
-storage bucket values. Copy the exact, region-specific API Endpoint shown in
-your Appwrite project settings; using a different region causes account and
-signup requests to fail. If using `http://127.0.0.1:5173`, add `127.0.0.1` as
-a Web platform in Appwrite; use `localhost` instead when opening the app at
-`http://localhost:5173`. Restart Vite after changing `.env`. LiveKit streaming also requires its Appwrite Function
-and server-side credentials; never put LiveKit secrets in `VITE_` variables.
-Create an Appwrite Auth account before signing in. The login form stays disabled
-until the required Appwrite project and database settings are present.
+If `npm.cmd` is blocked by PowerShell execution policy, use `npm` instead:
 
-Home, Browse, Search, and category pages show recorded YouTube videos from
-Rockstar Games, Free Fire, PUBG Mobile, Hindi music, travel, podcasts, and art.
-These are recordings, not live broadcasts, and are not presented with simulated
-viewer counts.
+```sh
+npm install
+npm run dev
+```
 
-Recorded videos play inside the local StreamSphere watch page. Some publishers
-restrict embedding, so a recording may not play in every region or browser. Use
-**Play from this device** on the player to load your own MP4/WebM video into the
-native player; the file stays in your browser and is not uploaded. No copyrighted
-gameplay or music video files are bundled with this project.
+## Appwrite Configuration
 
-Run `npm.cmd run build` to type-check and create a production build, or
-`npm.cmd run preview` to serve that build locally. Use `npm` instead of
-`npm.cmd` in shells where the `npm` command is not blocked by PowerShell's
-execution policy.
-"# StreamSphere" 
+The application can run without backend credentials. To enable Appwrite features:
+
+1. Copy `.env.example` to `.env`.
+
+   ```sh
+   copy .env.example .env
+   ```
+
+2. Add the Appwrite endpoint and project settings:
+
+   ```env
+   VITE_APPWRITE_ENDPOINT=https://REGION.cloud.appwrite.io/v1
+   VITE_APPWRITE_PROJECT_ID=your-project-id
+   VITE_APPWRITE_DATABASE_ID=your-database-id
+   VITE_APPWRITE_STORAGE_BUCKET_ID=your-bucket-id
+   ```
+
+3. Restart the Vite development server after changing `.env`.
+
+### Important Appwrite Setup
+
+- Use the exact region-specific API endpoint from the Appwrite project settings.
+- Create an Appwrite authentication account before signing in.
+- For `http://127.0.0.1:5173`, add `127.0.0.1` as a Web platform.
+- For `http://localhost:5173`, add `localhost` as a Web platform.
+- Required project and database settings must be configured before the login form is enabled.
+
+## LiveKit Configuration
+
+LiveKit streaming requires an Appwrite Function and server-side credentials.
+
+> Never place LiveKit secrets in environment variables beginning with `VITE_`, since those values are included in frontend output.
+
+## Playing Videos
+
+StreamSphere includes recorded YouTube videos for:
+
+- Rockstar Games
+- Free Fire
+- PUBG Mobile
+- Hindi music
+- Travel
+- Podcasts
+- Art
+
+### Recorded YouTube Videos
+
+Videos open inside the StreamSphere watch page. Some publishers restrict embedding, so a video may not be available in every region or browser.
+
+### Local Device Videos
+
+Use **Play from this device** on the player to open an MP4 or WebM file:
+
+- Files stay in the browser
+- Files are not uploaded
+- Playback uses the native browser player
+- No copyrighted gameplay or music video files are bundled with this project
+![Uploading image.png…]()
+
+## Build for Production
+
+Create a production build:
+
+```sh
+npm.cmd run build
+```
+
+Serve the production build locally:
+
+```sh
+npm.cmd run preview
+```
+
+
+
+## Contributing
+
+Contributions are welcome:
+
+1. Fork the repository
+2. Create a new feature branch
+3. Commit your changes
+4. Submit a pull request
