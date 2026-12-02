@@ -22,7 +22,7 @@ https://github.com/shaikabdulkalam959-art/StreamSphere/blob/main/Screenshot%2020
 https://github.com/shaikabdulkalam959-art/StreamSphere/blob/main/Screenshot%202026-12-02%20125706.png
 https://github.com/shaikabdulkalam959-art/StreamSphere/blob/main/Screenshot%202026-12-02%20125718.png
 
-> Place the screenshot in a `screenshots` folder and update the image path if needed.
+
 
 ## Technology Stack
 
