@@ -123,7 +123,8 @@ Use **Play from this device** on the player to open an MP4 or WebM file:
 - Files are not uploaded
 - Playback uses the native browser player
 - No copyrighted gameplay or music video files are bundled with this project
-![Uploading image.png…]()
+![Uploading Screenshot 2026-12-02 124643.png…]()
+
 
 ## Build for Production
 
