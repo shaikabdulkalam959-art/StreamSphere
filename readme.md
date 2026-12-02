@@ -17,7 +17,10 @@ A local-first streaming and video discovery experience for recorded YouTube cont
 ## Screenshot
 
 <!-- Add your application screenshot here -->
-![StreamSphere screenshot](./screenshots/streamsphere-home.png)
+https://github.com/shaikabdulkalam959-art/StreamSphere/blob/main/Screenshot%202026-12-02%20124643.png
+https://github.com/shaikabdulkalam959-art/StreamSphere/blob/main/Screenshot%202026-12-02%20125648.png
+https://github.com/shaikabdulkalam959-art/StreamSphere/blob/main/Screenshot%202026-12-02%20125706.png
+https://github.com/shaikabdulkalam959-art/StreamSphere/blob/main/Screenshot%202026-12-02%20125718.png
 
 > Place the screenshot in a `screenshots` folder and update the image path if needed.
 
